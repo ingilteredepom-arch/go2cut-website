@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-  :root{ --bg:#131313; --surface:#1a1a1a; --surface2:#202020; --gold:#c8a96b; --gold2:#e5c484; --text:#e7e3d8; --muted:#a39e92; --line:rgba(200,169,107,.18); --danger:#e07a5f; --ok:#7faf7f; }
+  :root{ --bg:#FAFAF8; --surface:#FFFFFF; --surface2:#F4F3EF; --gold:#B8893B; --gold2:#8A6221; --text:#1b1b1b; --muted:#6f6f6f; --line:#ECE8E1; --danger:#c0492f; --ok:#2e7d52; }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--gold2);text-decoration:none}
@@ -181,6 +181,31 @@
   .wa-fab:hover{transform:scale(1.08)}
   .wa-fab svg{width:32px;height:32px;fill:#fff}
   @media(max-width:600px){.wa-fab{right:14px;bottom:14px;width:52px;height:52px}.wa-fab svg{width:30px;height:30px}}
+  /* ===== PREMIUM BEYAZ TEMA — koyu→açık rötuşlar (işlev değişmez) ===== */
+  header{background:rgba(250,250,248,.86);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  h1.title,.price,.drawer h3,.modal h3,.storecopy h2{color:var(--text)}
+  h1.title{font-family:'Playfair Display',serif;font-weight:600;font-size:42px;letter-spacing:-.015em;margin:44px 0 6px}
+  @media(max-width:600px){ h1.title{font-size:30px;margin:28px 0 4px} }
+  .sub{font-size:16px}
+  .price{font-weight:600}
+  .mainnav a{color:#4a4a4a}
+  .card{border-radius:14px;box-shadow:0 6px 20px rgba(60,45,20,.05);transition:box-shadow .2s ease,transform .2s ease}
+  .card:hover{box-shadow:0 14px 34px rgba(60,45,20,.11);transform:translateY(-3px)}
+  .card .imgbox{padding:16px}
+  .card .body{padding:14px 15px 16px;gap:8px}
+  .grid{gap:22px}
+  .card .add{width:100%;text-align:center;background:var(--gold);color:#141414;border-color:var(--gold);font-weight:700}
+  .card .add:hover{background:var(--gold);opacity:.92}
+  .btn{border-radius:10px;padding:11px 20px}
+  .btn-sm{border-radius:9px}
+  .store-tab{border-radius:9px}
+  .search,select.cat{border-radius:11px;padding:13px 16px}
+  .citem img{background:#f1efe9}
+  .shipbar{background:rgba(184,137,59,.08)}
+  .shipbar-track{background:rgba(0,0,0,.07)}
+  .modal{border-radius:14px}
+  .overlay{background:rgba(20,16,10,.42)}
+  .storecopy h2{font-family:'Playfair Display',serif;font-weight:600;font-size:28px}
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org", "@type":"Store", "name":"Go2Cut", "url":"https://go2cut.co.uk/", "description":"Barber supplies and grooming products for UK barbers and barbershops. Verified barbers get trade (wholesale) prices; customers get retail.", "image":"https://go2cut.co.uk/logo.png", "areaServed":{ "@type":"Country", "name":"United Kingdom" }, "currenciesAccepted":"GBP", "paymentAccepted":"Credit Card, Debit Card" }
