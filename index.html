@@ -35,7 +35,7 @@
   gtag('config', 'G-9NNZSZ8JMQ');
   gtag('config', 'AW-18227285132');
 </script>
-<meta name="theme-color" content="#131313"/>
+<meta name="theme-color" content="#F4F0E9"/>
 <link rel="canonical" href="https://go2cut.co.uk/index.html"/>
 <link rel="icon" type="image/png" href="logo.png"/>
 <link rel="apple-touch-icon" href="logo.png"/>
@@ -63,14 +63,14 @@
             darkMode: "class",
             theme: { extend: {
                 colors: {
-                    "outline": "#998f81", "outline-variant": "#4d463a",
-                    "on-surface-variant": "#d0c5b5", "on-surface": "#e5e2e1",
-                    "surface": "#131313", "surface-variant": "#353534",
-                    "surface-container-lowest": "#0e0e0e", "surface-container-low": "#1c1b1b",
-                    "surface-container": "#201f1f", "surface-container-high": "#2a2a2a",
-                    "primary": "#e5c484", "primary-container": "#c8a96b",
-                    "on-primary": "#402d00", "on-primary-container": "#533d09",
-                    "background": "#131313", "on-background": "#e5e2e1"
+                    "outline": "#B7AE9C", "outline-variant": "#E6DFD2",
+                    "on-surface-variant": "#6E6456", "on-surface": "#1A1713",
+                    "surface": "#F4F0E9", "surface-variant": "#EBE5DA",
+                    "surface-container-lowest": "#FFFFFF", "surface-container-low": "#FBFAF6",
+                    "surface-container": "#FFFFFF", "surface-container-high": "#F1ECE3",
+                    "primary": "#9A6F28", "primary-container": "#B8893B",
+                    "on-primary": "#FFFFFF", "on-primary-container": "#2A1D06",
+                    "background": "#F4F0E9", "on-background": "#1A1713"
                 },
                 borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
                 spacing: { "container-max": "1280px", "gutter": "32px", "section-gap": "120px", "margin-desktop": "80px" },
@@ -94,11 +94,14 @@
     </script>
 <style>
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
-        .text-gradient { background: linear-gradient(to right, #e5c484, #c8a96b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .text-gradient { background: linear-gradient(to right, #B8893B, #8A6221); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .social-ico { width: 18px; height: 18px; }
         /* Dim full-page background image (drop your banner in as bg.jpg) */
-        .bg-image { position: fixed; inset: 0; z-index: -2; background: url('bg.jpg') center center / cover no-repeat; opacity: 0.42; }
-        .bg-tint { position: fixed; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 70% 0%, rgba(200,169,107,0.08), transparent 60%), linear-gradient(to bottom, rgba(19,19,19,0.45), rgba(19,19,19,0.82)); }
+        body { background: #F4F0E9; }
+        .bg-image { display: none; }
+        .bg-tint { position: fixed; inset: 0; z-index: -1; background: radial-gradient(120% 70% at 72% -8%, rgba(184,137,59,0.07), transparent 55%); }
+        /* premium açık tema rötuşları */
+        .text-on-surface-variant { color: #6E6456 !important; }
     </style>
 <script type="application/ld+json">
 {
@@ -625,6 +628,23 @@
   .g2c-tab.on,.g2c-role.on{color:#131313;background:#c8a96b;border-color:#c8a96b;font-weight:700}
   #g2c-submit{width:100%;margin-top:14px;cursor:pointer;padding:12px;border:1px solid #c8a96b;background:#c8a96b;color:#131313;font-weight:700;font-size:14px;border-radius:4px;font-family:'Hanken Grotesk',system-ui,sans-serif}
   .g2c-hide{display:none!important}
+  /* === premium açık tema: koyu inline bileşenleri çevir (çerez bandı, auth modal, dil menüsü) === */
+  #cookie-banner{background:#FFFFFF!important;border-top:1px solid #E6DFD2!important;box-shadow:0 -8px 28px rgba(40,30,12,.10)!important}
+  #cookie-banner p{color:#4a443a!important}
+  #cookie-banner a{color:#8A6221!important}
+  #cookie-reject{border-color:#C9BFAC!important;color:#4a443a!important}
+  #cookie-accept{background:#B8893B!important;border-color:#B8893B!important;color:#141414!important}
+  #g2c-auth{background:#FFFFFF!important;border-color:#E6DFD2!important;color:#1A1713!important}
+  #g2c-auth #g2c-title{color:#1A1713!important}
+  #g2c-auth p{color:#6E6456!important}
+  #g2c-auth label{color:#6E6456!important}
+  #g2c-auth input{background:#FFFFFF!important;border-color:#E6DFD2!important;color:#1A1713!important}
+  .g2c-tab,.g2c-role{border-color:#E6DFD2!important;color:#6E6456!important}
+  .g2c-tab.on,.g2c-role.on{background:#B8893B!important;border-color:#B8893B!important;color:#141414!important}
+  #g2c-submit{background:#B8893B!important;border-color:#B8893B!important;color:#141414!important}
+  #g2c-lang-menu{background:#FFFFFF!important;border-color:#E6DFD2!important;box-shadow:0 12px 30px rgba(40,30,12,.14)!important}
+  #g2c-lang-menu button{color:#2A2620!important}
+  #g2c-lang-menu button:hover{background:#F4F0E9!important}
   /* WhatsApp iletişim butonu */
   .wa-fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:9999;transition:transform .15s ease}
   .wa-fab:hover{transform:scale(1.08)}
