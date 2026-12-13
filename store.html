@@ -208,6 +208,20 @@
   .modal{border-radius:14px}
   .overlay{background:rgba(20,16,10,.45)}
   .storecopy h2{font-family:'Playfair Display',serif;font-weight:600;font-size:28px}
+  /* mobil: tek ürün yerine 2 sütun (rahat okunur/tıklanır), taşma yok */
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    .toolbar{gap:8px}
+    .search{min-width:100%}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card .imgbox{padding:10px}
+    .card .body{padding:10px 10px 12px;gap:5px}
+    .brand{font-size:9.5px}
+    .pname{font-size:12px;line-height:1.3;min-height:33px}
+    .price{font-size:16px}
+    .card .add{padding:9px 4px;font-size:11.5px}
+    h1.title{font-size:26px;margin:22px 0 6px}
+  }
 </style>
 <script type="application/ld+json">
 { "@context":"https://schema.org", "@type":"Store", "name":"Go2Cut", "url":"https://go2cut.co.uk/", "description":"Barber supplies and grooming products for UK barbers and barbershops. Verified barbers get trade (wholesale) prices; customers get retail.", "image":"https://go2cut.co.uk/logo.png", "areaServed":{ "@type":"Country", "name":"United Kingdom" }, "currenciesAccepted":"GBP", "paymentAccepted":"Credit Card, Debit Card" }
