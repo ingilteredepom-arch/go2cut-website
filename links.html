@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go2Cut — Links</title>
+<meta name="description" content="Go2Cut — Grow Your Chair. Keep 100%. Download the app and follow us.">
+<meta property="og:title" content="Go2Cut — Grow Your Chair. Keep 100%">
+<meta property="og:description" content="Download the Go2Cut app and follow us on social media.">
+<meta property="og:image" content="https://go2cut.co.uk/logo.png">
+<link rel="icon" href="https://go2cut.co.uk/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F0E9;
+    --bg-2:#FFFFFF;
+    --card:#FFFFFF;
+    --card-hover:#FBFAF6;
+    --border:#E6DFD2;
+    --gold:#9A6F28;
+    --gold-2:#B8893B;
+    --gold-deep:#2A1D06;
+    --text:#1A1713;
+    --text-dim:#6E6456;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    padding:40px 20px 56px;
+    background-image:
+      radial-gradient(1200px 500px at 50% -10%, rgba(184,137,59,.10), transparent 60%),
+      radial-gradient(800px 400px at 50% 110%, rgba(184,137,59,.05), transparent 60%);
+  }
+  .wrap{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+
+  .logo{
+    width:96px;height:96px;border-radius:24px;object-fit:contain;
+    background:var(--bg-2);padding:14px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(40,30,12,.14);
+  }
+  .brand{
+    margin-top:18px;font-size:30px;font-weight:800;letter-spacing:-.5px;
+  }
+  .brand span{color:var(--gold)}
+  .tagline{
+    margin-top:8px;font-size:15px;color:var(--gold);font-weight:600;
+    letter-spacing:.3px;
+  }
+  .sub{
+    margin-top:4px;font-size:13.5px;color:var(--text-dim);text-align:center;
+  }
+
+  .links{width:100%;margin-top:34px;display:flex;flex-direction:column;gap:13px}
+
+  .link{
+    display:flex;align-items:center;gap:15px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:15px 18px;
+    color:var(--text);text-decoration:none;
+    font-size:16px;font-weight:600;
+    transition:transform .12s ease, background .18s ease, border-color .18s ease;
+    position:relative;
+  }
+  .link:hover{background:var(--card-hover);border-color:var(--gold-2);transform:translateY(-2px)}
+  .link:active{transform:translateY(0)}
+
+  .ic{
+    width:40px;height:40px;flex:0 0 40px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-2);
+  }
+  .ic svg{width:22px;height:22px;display:block}
+  .txt{display:flex;flex-direction:column;line-height:1.25}
+  .txt small{font-size:12px;font-weight:500;color:var(--text-dim)}
+  .arrow{margin-left:auto;color:var(--text-dim);font-size:18px;transition:color .18s}
+  .link:hover .arrow{color:var(--gold)}
+
+  /* featured (website) */
+  .link.feat{
+    background:linear-gradient(135deg, rgba(184,137,59,.16), rgba(184,137,59,.05));
+    border-color:var(--gold-2);
+  }
+  .link.feat .ic{background:linear-gradient(135deg,var(--gold),var(--gold-2))}
+
+  footer{margin-top:34px;font-size:12px;color:var(--text-dim);text-align:center;line-height:1.7}
+  footer a{color:var(--gold-2);text-decoration:none}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="https://go2cut.co.uk/logo.png" alt="Go2Cut">
+    <h1 class="brand">Go2<span>Cut</span></h1>
+    <p class="tagline">Grow Your Chair. Keep 100%</p>
+    <p class="sub">Premium barber appointments. 0% commission, 100% yours.</p>
+
+    <nav class="links">
+
+      <!-- 1 · Website -->
+      <a class="link feat" href="https://go2cut.co.uk" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F4F0E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>
+          </svg>
+        </span>
+        <span class="txt">Visit our Website<small>go2cut.co.uk</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 2 · App Store -->
+      <a class="link" href="https://apps.apple.com/gb/app/go2cut/id6784438760" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="#1A1713"><path d="M16.36 12.9c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.15.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.29-.88-2.31-3.53zM14.2 6.24c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+        </span>
+        <span class="txt">Download on App Store<small>iPhone &amp; iPad</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 3 · Google Play -->
+      <a class="link" href="https://play.google.com/store/apps/details?id=com.go2cut.go2cut" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><path fill="#00d0ff" d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.1v-.2L3.7 2.2z"/><path fill="#00f076" d="M16.2 15.3 13 12.1v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.3 15.2 13 12 3.6 21.4c.4.4 1 .4 1.7.1z"/><path fill="#ffc900" d="M16.3 8.8 5.3 2.5C4.6 2.1 4 2.2 3.6 2.6L13 12z"/></svg>
+        </span>
+        <span class="txt">Get it on Google Play<small>Android</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 4 · Instagram -->
+      <a class="link" href="https://www.instagram.com/go2cutapp/" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c" stroke="none"/>
+          </svg>
+        </span>
+        <span class="txt">Follow on Instagram<small>@go2cutapp</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 5 · TikTok -->
+      <a class="link" href="https://www.tiktok.com/@go2cut" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="#1A1713"><path d="M16.5 3c.3 2 1.5 3.5 3.5 3.8v2.5c-1.3.1-2.5-.3-3.6-1v6.6c0 3.4-2.7 5.9-6 5.6-2.8-.3-4.9-2.7-4.7-5.6.2-2.7 2.5-4.8 5.3-4.6v2.6c-.4-.1-.9-.1-1.3 0-1.2.3-2 1.4-1.8 2.6.2 1.2 1.3 2 2.5 1.9 1.3-.1 2.2-1.1 2.2-2.5V3z"/></svg>
+        </span>
+        <span class="txt">Follow on TikTok<small>@go2cut</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 6 · YouTube -->
+      <a class="link" href="https://www.youtube.com/@Go2CutApp" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><path fill="#ff0000" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.7 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.3 12 31 31 0 0 0 22 8.2z"/><path fill="#fff" d="M10 15.1V8.9l5.2 3.1z"/></svg>
+        </span>
+        <span class="txt">Subscribe on YouTube<small>@Go2CutApp</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+    </nav>
+
+    <footer>
+      &copy; <script>document.write(new Date().getFullYear())</script> Go2Cut ·
+      <a href="https://go2cut.co.uk">go2cut.co.uk</a>
+    </footer>
+  </main>
+</body>
+</html>

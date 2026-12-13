@@ -3,9 +3,14 @@ deployment:
   tasks:
     # go2cut.co.uk web kökü
     - export DP=/home/uyarisco/public_html_go2cut_co_uk
-    # CERRAHİ: sadece bu repo'da GÜNCEL olduğundan emin olduğum dosyalar kopyalanır.
-    # Hiçbir şey SİLİNMEZ; canlıdaki privacy.html/cookie.html/app.html/links.html vb. DOKUNULMAZ.
+    # CERRAHİ: yalnız bu repo'daki GÜNCEL dosyalar kopyalanır. Hiçbir şey SİLİNMEZ.
+    # 13 Ara: premium açık tema tüm sayfalara yayıldı → tüm HTML sayfaları artık buradan deploy edilir.
     - /bin/cp -f index.html "$DP/index.html"
     - /bin/cp -f store.html "$DP/store.html"
+    - /bin/cp -f privacy.html "$DP/privacy.html"
+    - /bin/cp -f cookie.html "$DP/cookie.html"
+    - /bin/cp -f terms.html "$DP/terms.html"
+    - /bin/cp -f app.html "$DP/app.html"
+    - /bin/cp -f links.html "$DP/links.html"
     - /bin/cp -f .htaccess "$DP/.htaccess"
     - /bin/cp -f geo.php "$DP/geo.php"
