@@ -19,3 +19,5 @@ deployment:
     - /bin/cp -f img/lifestyle-style.jpg "$DP/img/lifestyle-style.jpg"
     - /bin/cp -f img/lifestyle-night.jpg "$DP/img/lifestyle-night.jpg"
     - /bin/cp -f img/lifestyle-couple.jpg "$DP/img/lifestyle-couple.jpg"
+    # 15 Ara: kategori bölümü grup fotoğrafı
+    - /bin/cp -f img/lifestyle-group.jpg "$DP/img/lifestyle-group.jpg"
