@@ -95,7 +95,7 @@
   /* hamburger + mobile menu */
   .hamburger{display:none;background:transparent;border:0;color:var(--text);font-size:24px;cursor:pointer;padding:4px 8px;line-height:1}
   .mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line);background:var(--surface)}
-  .mobile-menu.open{display:flex}
+  .mobile-menu.open{display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .mobile-menu a{padding:14px 22px;color:var(--text);border-bottom:1px solid var(--line);font-size:15px}
   .mobile-menu a:hover{background:rgba(200,169,107,.08)}
   .mobile-menu a.store{color:var(--gold2);font-weight:600}
@@ -1242,8 +1242,15 @@ $('#co-pay').onclick = function(){
 
 /* ===================== MOBILE MENU ===================== */
 function closeMobileMenu(){ var m = $('#mobile-menu'); if (m) m.classList.remove('open'); }
-$('#hamburger').onclick = function(){ $('#mobile-menu').classList.toggle('open'); };
-document.querySelectorAll('#mobile-menu a').forEach(function(a){ a.addEventListener('click', closeMobileMenu); });
+$('#hamburger').onclick = function(){
+  var m = $('#mobile-menu'); if (!m) return;
+  var willOpen = !m.classList.contains('open');
+  m.classList.toggle('open');
+  // Menü viewport'tan uzun → kendi içinde kaydırılsın (alt kategoriler + hesap erişilebilir kalsın)
+  if (willOpen){ m.style.maxHeight = Math.max(240, window.innerHeight - m.getBoundingClientRect().top) + 'px'; }
+};
+// Menüdeki link VEYA (sonradan JS ile eklenen) kategori butonuna tıklayınca kapat — delegasyon
+(function(){ var mm = $('#mobile-menu'); if (mm) mm.addEventListener('click', function(e){ if (e.target.closest('a, button')) closeMobileMenu(); }); })();
 
 /* ===================== NAV DROPDOWNS (App ▾ / Kategoriler ▾) =====================
    STANDART davranış: tıkla aç/kapa · dışarı tıkla kapan · öğe seç kapan · Esc kapan. HOVER YOK. */
