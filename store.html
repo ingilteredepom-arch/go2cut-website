@@ -277,6 +277,21 @@
   .nav-pop a:hover,.nav-pop button:hover{background:rgba(184,137,59,.1);color:var(--gold2)}
   .nav-cats-grid{min-width:380px;grid-template-columns:1fr 1fr;gap:0 6px}
 .nav-pop.nav-cats-grid.open{display:grid}
+/* Uygulama indir bandı — premium açık zemin + net siyah mağaza rozetleri */
+.appdl{margin:22px 0 4px}
+.appdl-in{position:relative;overflow:hidden;background:linear-gradient(135deg,#FCF9F3 0%,#F3ECDD 100%);border:1px solid rgba(184,137,59,.32);border-radius:18px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 16px 40px rgba(40,30,12,.10)}
+.appdl-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),#8a6324)}
+.appdl-k{display:block;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.appdl-h{font-family:'Fraunces',Georgia,serif;font-size:27px;line-height:1.08;margin:0 0 7px;color:var(--text)}
+.appdl-p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:470px}
+.appdl-btns{display:flex;gap:13px;flex-wrap:wrap}
+.store-badge{display:inline-flex;align-items:center;gap:11px;background:#121212;color:#fff;border-radius:13px;padding:12px 22px;text-decoration:none;box-shadow:0 8px 22px rgba(18,18,18,.22);transition:transform .15s,box-shadow .15s}
+.store-badge:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,18,18,.3)}
+.store-badge svg{width:27px;height:27px;flex:0 0 auto;fill:#fff}
+.sb-txt{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.sb-pre{font-size:10px;letter-spacing:.03em;color:rgba(255,255,255,.74);text-transform:uppercase}
+.sb-name{font-size:17px;font-weight:600;color:#fff}
+@media(max-width:640px){.appdl-in{padding:24px 22px;flex-direction:column;align-items:stretch}.appdl-h{font-size:22px}.appdl-btns{width:100%;flex-direction:column}.store-badge{width:100%;min-width:0;justify-content:center;padding:14px}}
   /* ===== espresso KATEGORİ bandı (dinamik, index) ===== */
   .catband{background:#2B2018;border-radius:22px;margin:30px 0;padding:58px 48px;color:#f3ebde;box-shadow:0 20px 50px rgba(30,20,8,.22)}
   .catband .cb-in{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px}
@@ -417,6 +432,27 @@
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg><span data-i18n="tb_ship">Fast UK delivery</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span data-i18n="tb_secure">Secure checkout</span></li>
   </ul>
+
+  <!-- Uygulama indir bandı — belirgin, doğru linklerle -->
+  <section class="appdl" aria-label="Download the Go2Cut app">
+    <div class="appdl-in">
+      <div class="appdl-copy">
+        <span class="appdl-k" data-i18n="appdl_k">GET THE APP</span>
+        <h2 class="appdl-h" data-i18n="appdl_h">Shop faster in the Go2Cut app</h2>
+        <p class="appdl-p" data-i18n="appdl_p">Order supplies, track delivery and unlock barber trade prices — on iPhone &amp; Android.</p>
+      </div>
+      <div class="appdl-btns">
+        <a class="store-badge" href="https://apps.apple.com/gb/app/go2cut/id6784438760" target="_blank" rel="noopener" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.2 2.6 2.2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7c1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.1-.8-2.1-3.3zM14.3 5.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+          <span class="sb-txt"><span class="sb-pre">Download on the</span><span class="sb-name">App Store</span></span>
+        </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.go2cut.go2cut" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l.1.1L13 13v-.2L3.7 2.2z"/><path d="M16.5 16.2l-3.1-3.1v-.2l3.1-3.1 3.8 2.2c1 .6 1 1.6 0 2.2zM13.4 12.9L3.6 22.7c.4.3 1 .3 1.4 0L16.6 16z"/><path d="M13.4 11.1L5 1.3C4.5 1 4 1 3.6 1.3z"/></svg>
+          <span class="sb-txt"><span class="sb-pre">Get it on</span><span class="sb-name">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section class="catband" id="catband" aria-label="Shop by category">
     <div class="cb-in">
