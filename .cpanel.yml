@@ -14,3 +14,8 @@ deployment:
     - /bin/cp -f links.html "$DP/links.html"
     - /bin/cp -f .htaccess "$DP/.htaccess"
     - /bin/cp -f geo.php "$DP/geo.php"
+    # 15 Ara: ana sayfa reklam bantları için lifestyle görseller
+    - /bin/mkdir -p "$DP/img"
+    - /bin/cp -f img/lifestyle-style.jpg "$DP/img/lifestyle-style.jpg"
+    - /bin/cp -f img/lifestyle-night.jpg "$DP/img/lifestyle-night.jpg"
+    - /bin/cp -f img/lifestyle-couple.jpg "$DP/img/lifestyle-couple.jpg"
