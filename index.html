@@ -903,15 +903,23 @@
     });
   }
   function dropdowns(){
+    function closeAll(){
+      document.querySelectorAll('.idx-nav-pop.open').forEach(function(p){p.classList.remove('open');});
+      document.querySelectorAll('.idx-nav-trigger[aria-expanded="true"]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+    }
     document.querySelectorAll('#idx-mainnav .idx-nav-item').forEach(function(item){
       var btn=item.querySelector('.idx-nav-trigger'), pop=item.querySelector('.idx-nav-pop'); if(!btn||!pop)return;
-      function closeOthers(){document.querySelectorAll('.idx-nav-pop.open').forEach(function(p){if(p!==pop)p.classList.remove('open');});document.querySelectorAll('.idx-nav-trigger').forEach(function(b){if(b!==btn)b.setAttribute('aria-expanded','false');});}
-      function openIt(){closeOthers();pop.classList.add('open');btn.setAttribute('aria-expanded','true');}
-      function closeIt(){pop.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-      item.addEventListener('mouseenter',openIt); item.addEventListener('mouseleave',closeIt);
-      btn.addEventListener('click',function(e){e.stopPropagation();if(pop.classList.contains('open'))closeIt();else openIt();});
+      btn.addEventListener('click',function(e){
+        e.preventDefault(); e.stopPropagation();
+        var wasOpen=pop.classList.contains('open');
+        closeAll();
+        if(!wasOpen){pop.classList.add('open');btn.setAttribute('aria-expanded','true');}
+      });
+      pop.addEventListener('click',function(e){ if(e.target.closest('a')) closeAll(); });
     });
-    document.addEventListener('click',function(){document.querySelectorAll('.idx-nav-pop.open').forEach(function(p){p.classList.remove('open');});});
+    // STANDART: dışarı tıkla / Esc kapat · HOVER YOK
+    document.addEventListener('click',function(e){ if(!e.target.closest('#idx-mainnav .idx-nav-item')) closeAll(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
   }
   function boot(){
     dropdowns(); railNav();

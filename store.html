@@ -1155,22 +1155,27 @@ $('#hamburger').onclick = function(){ $('#mobile-menu').classList.toggle('open')
 document.querySelectorAll('#mobile-menu a').forEach(function(a){ a.addEventListener('click', closeMobileMenu); });
 
 /* ===================== NAV DROPDOWNS (App ▾ / Kategoriler ▾) =====================
-   Üzerine gelince açılır, fare ayrılınca KAPANIR (takılı kalmaz) + tıkla/dokun ile de aç/kapa */
+   STANDART davranış: tıkla aç/kapa · dışarı tıkla kapan · öğe seç kapan · Esc kapan. HOVER YOK. */
+function closeAllNavPops(){
+  document.querySelectorAll('.mainnav .nav-pop.open').forEach(function(p){ p.classList.remove('open'); });
+  document.querySelectorAll('.mainnav .nav-trigger[aria-expanded="true"]').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+}
 document.querySelectorAll('.mainnav .nav-item').forEach(function(item){
   var btn = item.querySelector('.nav-trigger');
   var pop = item.querySelector('.nav-pop');
   if (!btn || !pop) return;
-  function closeOthers(){
-    document.querySelectorAll('.nav-pop.open').forEach(function(p){ if(p!==pop) p.classList.remove('open'); });
-    document.querySelectorAll('.nav-trigger').forEach(function(b){ if(b!==btn) b.setAttribute('aria-expanded','false'); });
-  }
-  function openIt(){ closeOthers(); pop.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
-  function closeIt(){ pop.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
-  item.addEventListener('mouseenter', openIt);
-  item.addEventListener('mouseleave', closeIt);
-  btn.addEventListener('click', function(e){ e.stopPropagation(); if(pop.classList.contains('open')) closeIt(); else openIt(); });
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var wasOpen = pop.classList.contains('open');
+    closeAllNavPops();
+    if (!wasOpen){ pop.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+  });
+  // menüdeki bir bağlantıya tıklanınca kapansın (kategori seçimi same-page olsa bile)
+  pop.addEventListener('click', function(e){ if (e.target.closest('a')) closeAllNavPops(); });
 });
-document.addEventListener('click', function(){ document.querySelectorAll('.nav-pop.open').forEach(function(p){ p.classList.remove('open'); }); });
+// dışarı tıkla veya Esc → kapat
+document.addEventListener('click', function(e){ if (!e.target.closest('.mainnav .nav-item')) closeAllNavPops(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAllNavPops(); });
 
 /* ===================== INIT ===================== */
 renderAccount(); renderCart(); loadProducts(); loadSettings();
