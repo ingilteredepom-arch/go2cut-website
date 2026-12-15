@@ -855,7 +855,22 @@ function loadProducts(){
     buildNavCategories();
     renderProducts();
     renderShowcase(true);
+    applyCatFromUrl();
   }).catch(function(){ $('#state').textContent = 'Cannot reach store server. Is the API running?'; });
+}
+// index.html'den store.html?cat=Hair%20Waxes ile gelince o kategoriyi aç + filtrele
+var _catUrlApplied = false;
+function applyCatFromUrl(){
+  if (_catUrlApplied) return;
+  var m = /[?&]cat=([^&]+)/.exec(location.search);
+  if (!m) return;
+  var want = '';
+  try { want = decodeURIComponent(m[1].replace(/\+/g,' ')).trim().toLowerCase(); } catch(e){ return; }
+  if (!want) return;
+  var match = sellableCategories().filter(function(c){ return c.toLowerCase() === want; })[0];
+  if (!match) return;
+  _catUrlApplied = true;
+  goToCategory(match);
 }
 function priceTagHtml(p){
   return (p.deal_price != null)
@@ -1139,17 +1154,21 @@ function closeMobileMenu(){ var m = $('#mobile-menu'); if (m) m.classList.remove
 $('#hamburger').onclick = function(){ $('#mobile-menu').classList.toggle('open'); };
 document.querySelectorAll('#mobile-menu a').forEach(function(a){ a.addEventListener('click', closeMobileMenu); });
 
-/* ===================== NAV DROPDOWNS (App ▾ / Kategoriler ▾) ===================== */
-document.querySelectorAll('.mainnav .nav-trigger').forEach(function(btn){
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    var pop = btn.parentElement.querySelector('.nav-pop');
-    if (!pop) return;
-    var isOpen = pop.classList.contains('open');
-    document.querySelectorAll('.nav-pop.open').forEach(function(p){ p.classList.remove('open'); });
-    document.querySelectorAll('.nav-trigger').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
-    if (!isOpen){ pop.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
-  });
+/* ===================== NAV DROPDOWNS (App ▾ / Kategoriler ▾) =====================
+   Üzerine gelince açılır, fare ayrılınca KAPANIR (takılı kalmaz) + tıkla/dokun ile de aç/kapa */
+document.querySelectorAll('.mainnav .nav-item').forEach(function(item){
+  var btn = item.querySelector('.nav-trigger');
+  var pop = item.querySelector('.nav-pop');
+  if (!btn || !pop) return;
+  function closeOthers(){
+    document.querySelectorAll('.nav-pop.open').forEach(function(p){ if(p!==pop) p.classList.remove('open'); });
+    document.querySelectorAll('.nav-trigger').forEach(function(b){ if(b!==btn) b.setAttribute('aria-expanded','false'); });
+  }
+  function openIt(){ closeOthers(); pop.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+  function closeIt(){ pop.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  item.addEventListener('mouseenter', openIt);
+  item.addEventListener('mouseleave', closeIt);
+  btn.addEventListener('click', function(e){ e.stopPropagation(); if(pop.classList.contains('open')) closeIt(); else openIt(); });
 });
 document.addEventListener('click', function(){ document.querySelectorAll('.nav-pop.open').forEach(function(p){ p.classList.remove('open'); }); });
 
