@@ -14,6 +14,9 @@ deployment:
     - /bin/cp -f links.html "$DP/links.html"
     - /bin/cp -f .htaccess "$DP/.htaccess"
     - /bin/cp -f geo.php "$DP/geo.php"
+    # 21 Ara: kök açılış index.html'e alındı → sitemap + robots repo'dan deploy edilir
+    - /bin/cp -f sitemap.xml "$DP/sitemap.xml"
+    - /bin/cp -f robots.txt "$DP/robots.txt"
     # 15 Ara: ana sayfa reklam bantları için lifestyle görseller
     - /bin/mkdir -p "$DP/img"
     - /bin/cp -f img/lifestyle-style.jpg "$DP/img/lifestyle-style.jpg"

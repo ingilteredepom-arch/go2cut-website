@@ -36,7 +36,7 @@
   gtag('config', 'AW-18227285132');
 </script>
 <meta name="theme-color" content="#F4F0E9"/>
-<link rel="canonical" href="https://go2cut.co.uk/index.html"/>
+<link rel="canonical" href="https://go2cut.co.uk/"/>
 <link rel="icon" type="image/png" href="logo.png"/>
 <link rel="apple-touch-icon" href="logo.png"/>
 <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
@@ -44,7 +44,7 @@
 <meta property="og:site_name" content="Go2Cut"/>
 <meta property="og:title" content="Go2Cut — 0% Commission Barber Booking App for UK Barbers"/>
 <meta property="og:description" content="Take barber appointments with 0% commission and fill empty chairs with instant deals to every customer within 2 miles. Now live on iOS &amp; Android."/>
-<meta property="og:url" content="https://go2cut.co.uk/index.html"/>
+<meta property="og:url" content="https://go2cut.co.uk/"/>
 <meta property="og:image" content="https://go2cut.co.uk/bg.jpg"/>
 <meta property="og:image:width" content="1600"/>
 <meta property="og:image:height" content="900"/>
@@ -178,6 +178,103 @@
 .idx-pname{font-size:13.5px;line-height:1.35;color:#2b2622;min-height:2.6em;margin-bottom:8px}
 .idx-price{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600;color:#241f18}
 .idx-price .old{font-family:inherit;font-size:13px;color:#9b9284;text-decoration:line-through;margin-left:7px;font-weight:400}
+</style>
+<style id="g2c-live-css">
+/* ===== Go2Cut LIVE — colourful, dynamic, animated layer (index.html + store.html) ===== */
+:root{
+  --g2c-c1:#C9A24A; --g2c-c2:#E0892B; --g2c-c3:#E4603E; --g2c-c4:#2FA37A; --g2c-c5:#1C9BB8;
+  --g2c-d1:#8a5a1e; --g2c-d2:#a62f1c; --g2c-d3:#0e6e86; --g2c-d4:#1c7d68;
+}
+/* animated colourful ambient background (canvas injected by JS) */
+#g2c-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block}
+/* keep real product photos clean & well-cropped over the colourful bg */
+.card .imgbox{background:#fff !important}
+.idx-imgbox{background:#fff !important;border-radius:12px}
+.idx-imgbox img{mix-blend-mode:normal !important}
+.citem img{background:#fff !important}
+
+/* ===== LOGO — prominent white badge, visible on any colour ===== */
+.hbar > a:first-child img,
+header nav > a:first-child img{
+  background:#fff;border-radius:16px;padding:6px 12px;
+  box-shadow:0 10px 26px rgba(40,30,12,.16),0 2px 6px rgba(40,30,12,.08);
+  border:1px solid rgba(40,30,12,.05);
+}
+.hbar > a:first-child img{height:104px}
+@media(max-width:600px){ .hbar > a:first-child img{height:62px;padding:4px 8px;border-radius:12px} }
+header nav > a:first-child img{height:88px}
+@media(max-width:768px){ header nav > a:first-child img{height:52px;padding:4px 8px;border-radius:12px} }
+
+/* ===== animated colourful accents on headings ===== */
+@keyframes g2cHue{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.shelf-head h2::before,.grid-title::before,
+.idx-rail-head h3{border-image:none}
+.shelf-head h2::before,.grid-title::before{
+  background:linear-gradient(180deg,var(--g2c-c1),var(--g2c-c3),var(--g2c-c5)) !important;
+  background-size:100% 300% !important;animation:g2cHue 9s ease infinite;
+}
+.idx-rail-head h3{border-left-color:transparent !important;position:relative}
+.idx-rail-head h3::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--g2c-c1),var(--g2c-c3),var(--g2c-c5));background-size:100% 300%;animation:g2cHue 9s ease infinite}
+/* animated gradient TEXT on key light-background headings */
+.grid-title, .shelf-head h2, .storecopy h2.serif{
+  background:linear-gradient(100deg,var(--g2c-d1),var(--g2c-d2),var(--g2c-d3),var(--g2c-d4),var(--g2c-d1));
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:g2cHue 14s ease infinite;
+}
+/* index hero headline: animate the existing gold gradient through the full palette */
+.text-gradient{
+  background:linear-gradient(100deg,var(--g2c-d1),var(--g2c-d2),var(--g2c-d3),var(--g2c-d4),var(--g2c-d1)) !important;
+  background-size:300% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;animation:g2cHue 14s ease infinite;
+}
+
+/* ===== colourful card pops (works on JS-generated cards) ===== */
+.grid .card,.track .card,.idx-card{position:relative}
+.grid .card::before,.track .card::before,.idx-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;
+  transform:scaleX(0);transform-origin:left;transition:transform .28s ease;
+  background:var(--g2c-ca,var(--g2c-c1));
+}
+.grid .card:hover::before,.track .card:hover::before,.idx-card:hover::before{transform:scaleX(1)}
+.grid .card:nth-child(5n+1),.track .card:nth-child(5n+1),.idx-card:nth-child(5n+1){--g2c-ca:var(--g2c-c1)}
+.grid .card:nth-child(5n+2),.track .card:nth-child(5n+2),.idx-card:nth-child(5n+2){--g2c-ca:var(--g2c-c5)}
+.grid .card:nth-child(5n+3),.track .card:nth-child(5n+3),.idx-card:nth-child(5n+3){--g2c-ca:var(--g2c-c4)}
+.grid .card:nth-child(5n+4),.track .card:nth-child(5n+4),.idx-card:nth-child(5n+4){--g2c-ca:var(--g2c-c2)}
+.grid .card:nth-child(5n+5),.track .card:nth-child(5n+5),.idx-card:nth-child(5n+5){--g2c-ca:var(--g2c-c3)}
+.grid .card .brand,.track .card .brand,.idx-card .idx-brand{color:var(--g2c-ca,var(--gold2)) !important}
+
+/* ===== STORE hero — vivid animated colour banner (readable white text via scrim) ===== */
+.hero{
+  background:linear-gradient(120deg,var(--g2c-d1),var(--g2c-d2) 26%,var(--g2c-d3) 52%,var(--g2c-d4) 76%,var(--g2c-d1)) !important;
+  background-size:280% 280% !important;animation:g2cHue 15s ease infinite;border-color:transparent !important;
+  box-shadow:0 26px 60px rgba(40,30,12,.18) !important;
+}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,6,4,.52),rgba(8,6,4,.18) 52%,rgba(8,6,4,0) 78%)}
+.hero .hero-L,.hero .hero-R{position:relative;z-index:2}
+.hero h1.title{color:#fff !important}
+.hero h1.title em{color:#ffe9c2 !important;font-style:italic}
+.hero .sub{color:rgba(255,255,255,.92) !important}
+.hero .hero-ix .t{color:rgba(255,255,255,.85) !important}
+.hero .hero-ix .n{color:#ffe9c2 !important}
+.hero .hero-ix .ln{background:#fff !important;opacity:.5}
+.hero .btn-hero.primary{background:#fff !important;color:#17120a !important;border-color:#fff !important}
+.hero .btn-hero.primary:hover{background:#fff7ea !important}
+.hero .btn-hero.ghost{color:#fff !important;border-color:rgba(255,255,255,.75) !important}
+.hero .btn-hero.ghost:hover{background:rgba(255,255,255,.14) !important}
+.hero .hero-R{background-blend-mode:luminosity;background-color:rgba(20,14,8,.18)}
+
+/* ===== scroll-reveal motion (progressive; content visible if JS/observer absent) ===== */
+.g2c-reveal{opacity:1;transform:none}
+html.js .g2c-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+html.js .g2c-reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  #g2c-aurora{animation:none}
+  .hero,.text-gradient,.grid-title,.shelf-head h2,.storecopy h2.serif,.shelf-head h2::before,.grid-title::before,.idx-rail-head h3::before{animation:none !important}
+  html.js .g2c-reveal{opacity:1 !important;transform:none !important;transition:none}
+}
 </style>
 </head>
 <body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
@@ -962,6 +1059,66 @@
       .catch(function(){ var s=document.getElementById('shop'); if(s)s.style.display='none'; });
   }
   if(document.readyState!=='loading')boot(); else document.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
+<script id="g2c-live-js">
+(function(){
+  "use strict";
+  try{ document.documentElement.classList.add('js'); }catch(e){}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---- colourful animated ambient background ---- */
+  function aurora(){
+    var cv=document.createElement('canvas'); cv.id='g2c-aurora'; cv.setAttribute('aria-hidden','true');
+    if(document.body.firstChild) document.body.insertBefore(cv,document.body.firstChild); else document.body.appendChild(cv);
+    var ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+    function size(){ W=innerWidth;H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    size(); addEventListener('resize',size,{passive:true});
+    var orbs=[
+      {x:.12,y:.14,r:.42,c:'201,162,74',a:.16,px:.00016,py:.00011,t:0},
+      {x:.88,y:.08,r:.46,c:'28,155,184',a:.13,px:-.00012,py:.00015,t:1.6},
+      {x:.80,y:.84,r:.50,c:'47,163,122',a:.12,px:.00010,py:-.00013,t:3.0},
+      {x:.18,y:.90,r:.44,c:'228,96,62',a:.11,px:-.00014,py:-.00009,t:4.4},
+      {x:.52,y:.46,r:.34,c:'224,137,43',a:.10,px:.00009,py:.00012,t:5.7}
+    ];
+    var start=performance.now(), raf;
+    function draw(now){
+      var tt=now-start; ctx.clearRect(0,0,W,H);
+      for(var i=0;i<orbs.length;i++){ var o=orbs[i];
+        var cx=(o.x+Math.sin(tt*o.px+o.t)*0.05)*W;
+        var cy=(o.y+Math.cos(tt*o.py+o.t)*0.05)*H;
+        var rr=o.r*Math.max(W,H);
+        var g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);
+        g.addColorStop(0,'rgba('+o.c+','+o.a+')'); g.addColorStop(1,'rgba('+o.c+',0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2); ctx.fill();
+      }
+      if(!reduce) raf=requestAnimationFrame(draw);
+    }
+    if(reduce){ draw(performance.now()); }
+    else{ raf=requestAnimationFrame(draw);
+      document.addEventListener('visibilitychange',function(){ if(document.hidden){cancelAnimationFrame(raf);} else {start=performance.now();raf=requestAnimationFrame(draw);} });
+    }
+  }
+
+  /* ---- scroll reveal (below-the-fold blocks only; above-fold stays instant) ---- */
+  function reveal(){
+    var sel='main section, main .appdl, main .catband, main .adband, main .shelf, main .storecopy, main .trust, main .idx-rail-wrap, main .grid, main .toolbar';
+    var blocks=[].slice.call(document.querySelectorAll(sel));
+    if(reduce || !('IntersectionObserver' in window)){ return; }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    var vh=innerHeight||800;
+    blocks.forEach(function(b){
+      try{ if(b.getBoundingClientRect().top > vh*0.82){ b.classList.add('g2c-reveal'); io.observe(b); } }catch(e){}
+    });
+    // safety: never leave a block hidden
+    setTimeout(function(){ document.querySelectorAll('.g2c-reveal:not(.in)').forEach(function(b){b.classList.add('in');}); },2600);
+  }
+
+  function boot(){ try{ aurora(); }catch(e){} try{ reveal(); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
 })();
 </script>
 </body></html>
