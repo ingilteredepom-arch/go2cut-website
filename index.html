@@ -117,7 +117,8 @@ nav.main a:hover{color:var(--gold2)}
   display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;color:var(--sText)}
 .show .kick{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;opacity:.9}
 .show .kick .b{background:var(--sChip);padding:4px 11px;border-radius:999px}
-.show .nm{font-family:var(--disp);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;margin:.3em 0 0;min-height:2.04em;overflow:visible;text-wrap:balance}
+.show .nm{font-family:var(--disp);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;margin:.3em 0 0;min-height:2.04em;overflow:visible}
+.show .nm .ln{display:block;white-space:nowrap}
 .show .nt{margin:16px 0 0;font-size:clamp(1rem,1.5vw,1.2rem);opacity:.92;max-width:30ch;min-height:3em}
 .show .buy{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
 .show .pr{font-family:var(--disp);font-weight:700;font-size:2rem}
@@ -531,7 +532,7 @@ html.js .rev.in{opacity:1;transform:none}
     {id:'223', brand:'NISHMAN', name:'Pyrogenous', cat:'Cream Cologne', size:'400ml', price:'£9.99', d:'#4C0E13', l:'#B8343F', img:'img/showcase/feat-223.png', note:'Rich 2-in-1 cream cologne — soothes and scents post-shave.'},
     {id:'12', brand:'NISHMAN', name:'Beard & Mustache Parfum Genius', cat:'Beard Care', size:'', price:'£12.99', d:'#325168', l:'#87C0E9', img:'img/showcase/feat-12.png', note:'Softens, tames and scents the beard without grease.'},
     {id:'263', brand:'PRORAPID', name:'Pro Rapid Tattoo Beard Parfume', cat:'Beard Care', size:'75ml', price:'£9.99', d:'#2a2e35', l:'#636b78', img:'img/showcase/feat-263.png', note:'Softens, tames and scents the beard without grease.'},
-    {id:'149', brand:'NISHMAN', name:'Hair Shampoo 01 Salt', cat:'Shampoo', size:'1250ml', price:'£12.99', d:'#754706', l:'#F29F2C', img:'img/showcase/feat-149.png', note:'Deep-clean refresh that leaves hair light and healthy.'},
+    {id:'149', brand:'NISHMAN', name:'Hair Shampoo 01 Keratin Complex', cat:'Shampoo', size:'1250ml', price:'£12.99', d:'#754706', l:'#F29F2C', img:'img/showcase/feat-149.png', note:'Salt & paraben free with keratin complex — leaves hair light and healthy.'},
     {id:'181', brand:'NISHMAN', name:'Hair Shampoo Garlic & Nettle', cat:'Shampoo', size:'480ml', price:'£10.99', d:'#2a2e35', l:'#636b78', img:'img/showcase/feat-181.png', note:'Deep-clean refresh that leaves hair light and healthy.'}
   ];
   var SHOW=FEATURED, i=0, active=0, timer=null, PERIOD=5200;
@@ -563,6 +564,14 @@ html.js .rev.in{opacity:1;transform:none}
     // keep a lively order, cap at 7
     return out.slice(0,7);
   }
+  // Ürün adını her zaman 2 satıra böl: kod/numara (02, B2, P5+) varsa ondan önce, yoksa en dengeli kelime arasından.
+  function splitName(n){
+    var w=(n||'').split(/\s+/).filter(Boolean); if(w.length<2) return [n||''];
+    for(var i=1;i<w.length;i++){ if(/^(\d|[A-Z]\d)/.test(w[i])) return [w.slice(0,i).join(' '),w.slice(i).join(' ')]; }
+    var best=1,bm=1e9; for(var j=1;j<w.length;j++){ var m=Math.max(w.slice(0,j).join(' ').length,w.slice(j).join(' ').length); if(m<bm){bm=m;best=j;} }
+    return [w.slice(0,best).join(' '),w.slice(best).join(' ')];
+  }
+  function setName(el,n){ el.textContent=''; splitName(n).forEach(function(t){ var sp=document.createElement('span'); sp.className='ln'; sp.textContent=t; el.appendChild(sp); }); }
   function applyShow(idx,first){
     var p=SHOW[idx]; if(!p) return;
     var nxt=active^1;
@@ -577,7 +586,7 @@ html.js .rev.in{opacity:1;transform:none}
     function setC(){
       $('#s-brand').textContent=p.brand||'NISHMAN';
       $('#s-cat').textContent=p.cat+(p.size?' · '+p.size:'');
-      $('#s-name').textContent=p.name; $('#s-note').textContent=p.note;
+      setName($('#s-name'),p.name); $('#s-note').textContent=p.note;
       $('#s-price').textContent=p.price; $('#s-unit').textContent=p.size?'/ '+p.size:''; $('#s-add').href='store.html';
       img.src=p.img; img.alt=p.name+' — '+p.cat;
     }
