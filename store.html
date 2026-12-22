@@ -218,6 +218,8 @@
   .toolbar .chip{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.15s}
   .toolbar .chip:hover{border-color:var(--gold);color:var(--gold2)}
   .toolbar .chip.active{background:var(--gold);border-color:var(--gold);color:#17120a}
+  .toolbar.is-searching .chips,.toolbar.is-searching select{opacity:.45}
+  .toolbar.is-searching .chip.active{background:transparent;border-color:var(--line);color:inherit}
   .pager{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 64px}
   .pager .pg-btn{min-width:38px;height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
   .pager .pg-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
@@ -318,7 +320,7 @@
 .sb-name{font-size:17px;font-weight:600;color:#fff}
 @media(max-width:640px){.appdl-in{padding:24px 22px;flex-direction:column;align-items:stretch}.appdl-h{font-size:22px}.appdl-btns{width:100%;flex-direction:column}.store-badge{width:100%;min-width:0;justify-content:center;padding:14px}}
   /* ===== espresso KATEGORİ bandı (dinamik, index) ===== */
-  .catband{background:#2B2018;border-radius:22px;margin:30px 0;padding:58px 48px;color:#f3ebde;box-shadow:0 20px 50px rgba(30,20,8,.22)}
+  .catband{background:rgba(43,32,24,.7);border-radius:22px;margin:30px 0;padding:58px 48px;color:#f3ebde;box-shadow:0 20px 50px rgba(30,20,8,.22)}
   .catband .cb-in{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px}
   .catband .cb-head{display:flex;flex-direction:column}
   .catband .cb-photo{margin-top:auto;flex:none;width:100%;height:clamp(240px,30vw,370px);object-fit:cover;object-position:50% 30%;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.08)}
@@ -428,23 +430,24 @@ header nav > a:first-child img{height:88px}
 .shelf-head h2::before,.grid-title::before,
 .idx-rail-head h3{border-image:none}
 .shelf-head h2::before,.grid-title::before{
-  background:linear-gradient(180deg,var(--g2c-c1),var(--g2c-c3),var(--g2c-c5)) !important;
-  background-size:100% 300% !important;animation:g2cHue 9s ease infinite;
+  background:linear-gradient(180deg,#efd38a,#c2913a 50%,#7a520f) !important;
 }
 .idx-rail-head h3{border-left-color:transparent !important;position:relative}
 .idx-rail-head h3::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;
-  background:linear-gradient(180deg,var(--g2c-c1),var(--g2c-c3),var(--g2c-c5));background-size:100% 300%;animation:g2cHue 9s ease infinite}
+  background:linear-gradient(180deg,#efd38a,#c2913a 50%,#7a520f)}
 /* animated gradient TEXT on key light-background headings */
 .grid-title, .shelf-head h2, .storecopy h2.serif{
-  background:linear-gradient(100deg,var(--g2c-d1),var(--g2c-d2),var(--g2c-d3),var(--g2c-d4),var(--g2c-d1));
-  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:g2cHue 14s ease infinite;
+  background:linear-gradient(100deg,#6a460c 0%,#94691c 18%,#c2913a 34%,#e2bf6a 46%,#efd38a 50%,#dcb45c 55%,#b98a30 68%,#8a5f16 84%,#6a460c 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:g2cSheen 7s ease-in-out infinite;
 }
+.grid-title, .shelf-head h2, .storecopy h2.serif{line-height:1.18;padding-bottom:.12em}
+@keyframes g2cSheen{0%{background-position:100% 50%}55%,100%{background-position:0% 50%}}
 /* index hero headline: animate the existing gold gradient through the full palette */
 .text-gradient{
-  background:linear-gradient(100deg,var(--g2c-d1),var(--g2c-d2),var(--g2c-d3),var(--g2c-d4),var(--g2c-d1)) !important;
-  background-size:300% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;animation:g2cHue 14s ease infinite;
+  background:linear-gradient(100deg,#6a460c 0%,#94691c 18%,#c2913a 34%,#e2bf6a 46%,#efd38a 50%,#dcb45c 55%,#b98a30 68%,#8a5f16 84%,#6a460c 100%) !important;
+  background-size:220% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;animation:g2cSheen 7s ease-in-out infinite;
 }
 
 /* ===== colourful card pops (works on JS-generated cards) ===== */
@@ -1181,10 +1184,14 @@ function setupShelfNav(){
   });
 }
 function renderProducts(){
-  var q = ($('#search').value||'').toLowerCase();
-  var cat = $('#cat').value;
-  var brand = $('#brand').value;
-  var chip = state.chip||null;
+  var q = ($('#search').value||'').toLowerCase().trim();
+  // Arama varsa kategori/marka/çip filtreleri YOK SAYILIR: müşteri tüm sitede arar.
+  var searching = q.length>0;
+  var terms = searching ? q.split(/\s+/) : [];
+  var cat = searching ? '' : $('#cat').value;
+  var brand = searching ? '' : $('#brand').value;
+  var chip = searching ? null : (state.chip||null);
+  var tb=document.querySelector('.toolbar'); if(tb) tb.classList.toggle('is-searching', searching);
   var rows = state.products.filter(function(p){
     // App kuralı: gecerli fiyati olmayan urunu gizle (kilitli olanlar gorunur)
     var eff = (p.deal_price!=null ? p.deal_price : p.price);
@@ -1192,7 +1199,10 @@ function renderProducts(){
     if (cat && (p.category||'') !== cat) return false;
     if (brand && (p.brand_name||'') !== brand) return false;
     if (chip){ if(chip.cat && (p.category||'')!==chip.cat) return false; if(chip.re && !chip.re.test(p.name||'')) return false; }
-    if (q && (p.name||'').toLowerCase().indexOf(q)<0 && (p.brand_name||'').toLowerCase().indexOf(q)<0) return false;
+    if (searching){
+      var hay=((p.name||'')+' '+(p.brand_name||'')+' '+(p.category||'')).toLowerCase();
+      for (var ti=0; ti<terms.length; ti++){ if (hay.indexOf(terms[ti])<0) return false; }
+    }
     return true;
   });
   // Ürünleri kategori sırasına göre diz (CATEGORY_ORDER). Listede olmayan kategori sona.

@@ -117,7 +117,7 @@ nav.main a:hover{color:var(--gold2)}
   display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;color:var(--sText)}
 .show .kick{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;opacity:.9}
 .show .kick .b{background:var(--sChip);padding:4px 11px;border-radius:999px}
-.show .nm{font-family:var(--disp);font-weight:700;font-size:clamp(3.1rem,8.5vw,6.6rem);line-height:.92;margin:.26em 0 0;min-height:1.84em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.show .nm{font-family:var(--disp);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;margin:.3em 0 0;min-height:2.04em;overflow:visible;text-wrap:balance}
 .show .nt{margin:16px 0 0;font-size:clamp(1rem,1.5vw,1.2rem);opacity:.92;max-width:30ch;min-height:3em}
 .show .buy{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
 .show .pr{font-family:var(--disp);font-weight:700;font-size:2rem}
@@ -190,25 +190,27 @@ section.band{padding:clamp(30px,4.5vw,54px) 0}
 .g2cx-x:hover{background:rgba(0,0,0,.75);transform:scale(1.05)}
 .g2cx-cap{position:absolute;top:-48px;left:-6px;width:calc(100% + 12px);height:56px;z-index:2;pointer-events:none}
 
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:22px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+.grad-ink{line-height:1.15;padding:.04em 0 .14em}
 .shead h2{font-size:clamp(2rem,4.6vw,3.3rem)}
 .shead p{margin:.55rem 0 0;color:var(--ink2);max-width:48ch;line-height:1.55;flex:1 1 300px}
-.grad-ink{background:linear-gradient(100deg,var(--c2),var(--c3),var(--c5),var(--c4),var(--c2));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:hue 14s ease infinite}
+.grad-ink{background:linear-gradient(100deg,#6a460c 0%,#94691c 18%,#c2913a 34%,#e2bf6a 46%,#efd38a 50%,#dcb45c 55%,#b98a30 68%,#8a5f16 84%,#6a460c 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:g2cSheen 7s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,250,230,.6))}
+@keyframes g2cSheen{0%{background-position:100% 50%}55%,100%{background-position:0% 50%}}
 
 /* category tiles */
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cat{position:relative;border-radius:20px;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;
-  box-shadow:0 14px 34px rgba(40,30,12,.14);transition:transform .35s,box-shadow .35s}
-.cat:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(40,30,12,.26)}
-.cat::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,var(--cc1),var(--cc2));transition:transform .5s}
+.cat{position:relative;border-radius:20px;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#f3f5f8;
+  box-shadow:0 14px 34px rgba(20,22,26,.28),inset 0 1px 0 rgba(230,236,244,.45),inset 0 -2px 0 rgba(0,0,0,.35);transition:transform .35s,box-shadow .35s}
+.cat:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(20,22,26,.42),0 0 0 1px rgba(210,218,228,.55),inset 0 1px 0 rgba(235,240,246,.6)}
+.cat::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(110% 75% at 20% 8%,rgba(250,236,218,.28) 0%,transparent 60%),linear-gradient(160deg,#b08a68 0%,#9a7656 45%,#7b5a40 100%);transition:transform .5s}
 .cat:hover::after{transform:scale(1.06)}
-.cat .ic{position:relative;z-index:1;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);margin-bottom:auto;transition:transform .3s}
-.cat .ic svg{width:34px;height:34px;stroke:#fff}
+.cat .ic{position:relative;z-index:2;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(225,232,240,.3),0 2px 6px rgba(0,0,0,.25);margin-bottom:auto;transition:transform .3s}
+.cat .ic svg{width:34px;height:34px;stroke:#e9edf2}
 .cat:hover .ic{transform:translateY(-3px) scale(1.05)}
-.cat .k{position:relative;z-index:1;font-family:var(--disp);font-size:1.3rem;font-weight:600}
-.cat .c{position:relative;z-index:1;font-size:.8rem;opacity:.85;font-weight:600}
-.cat .go{position:absolute;top:16px;right:16px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1rem;transition:.3s}
-.cat:hover .go{background:#fff;color:var(--cc2);transform:rotate(-45deg)}
+.cat .k{position:relative;z-index:2;font-family:var(--disp);font-size:1.3rem;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.cat .c{position:relative;z-index:2;font-size:.8rem;opacity:.8;font-weight:700}
+.cat .go{position:absolute;top:16px;right:16px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#f3f5f8;display:grid;place-items:center;font-size:1rem;transition:.3s}
+.cat:hover .go{background:#e9edf2;color:#22262c;transform:rotate(-45deg)}
 @media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
 
 /* product rail */
@@ -235,7 +237,7 @@ section.band{padding:clamp(30px,4.5vw,54px) 0}
 .railnav button:hover{background:var(--gold);color:#17120a}
 
 /* why band (vivid colour) */
-.why{background:linear-gradient(120deg,var(--c5),var(--c4) 60%,var(--c1));background-size:220% 220%;animation:hue 16s ease infinite;color:#fff;border-radius:26px;padding:clamp(34px,5vw,56px)}
+.why{background:radial-gradient(90% 70% at 15% 10%,rgba(250,236,218,.2),transparent 60%),linear-gradient(160deg,#96704f 0%,#7f5c3f 50%,#634631 100%);box-shadow:0 18px 44px rgba(60,40,20,.22);color:#fff;border-radius:26px;padding:clamp(34px,5vw,56px)}
 .why h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:28px}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .why-c{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:22px}
@@ -245,7 +247,7 @@ section.band{padding:clamp(30px,4.5vw,54px) 0}
 @media(max-width:820px){.why-grid{grid-template-columns:1fr}}
 
 /* app band */
-.app{background:#14100a;color:#fff;border-radius:26px;padding:clamp(34px,5vw,56px);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;overflow:hidden;position:relative}
+.app{background:rgba(20,16,10,.7);color:#fff;border-radius:26px;padding:clamp(34px,5vw,56px);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;overflow:hidden;position:relative}
 .app::before{content:"";position:absolute;right:-8%;top:-40%;width:55%;height:180%;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.4),transparent 62%)}
 .app h2{color:#fff;font-size:clamp(1.9rem,4vw,3rem);position:relative}
 .app h2 em{font-style:italic;color:var(--c1)}
@@ -630,19 +632,19 @@ html.js .rev.in{opacity:1;transform:none}
   /* ---------- categories ---------- */
   var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
   var CATS=[
-    {k:'Aftershave Colognes',c:'400ml · 24 scents',ic:SVG+'<path d="M10 2.5h4v3h-4z"/><path d="M8.5 8A2.5 2.5 0 0 1 11 5.5h2A2.5 2.5 0 0 1 15.5 8v11.5A1.5 1.5 0 0 1 14 21h-4a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M8.5 12h7"/></svg>',a:['#18C3E6','#0E86B0']},
-    {k:'Hair Wax & Pomade',c:'Matte · strong hold',ic:SVG+'<path d="M4.5 9h15"/><path d="M6 9c0-2 2.7-3.2 6-3.2S18 7 18 9"/><path d="M6 9v7.5A2.5 2.5 0 0 0 8.5 19h7a2.5 2.5 0 0 0 2.5-2.5V9"/></svg>',a:['#FF9A2E','#E8691A']},
-    {k:'Styling Powder',c:'Volume & texture',ic:SVG+'<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M18.5 14l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',a:['#22D39A','#11A06E']},
-    {k:'Beard Care',c:'Oils & balms',ic:SVG+'<path d="M5 5c0 8 2.6 13 7 13s7-5 7-13"/><path d="M8.5 7.5h7"/><path d="M10 4.5c1 .9 3 .9 4 0"/></svg>',a:['#FF5A4D','#D62828']},
-    {k:'Shaving',c:'Gels & razors',ic:SVG+'<rect x="4.5" y="2.5" width="3.4" height="9" rx="1"/><path d="M6.2 11.5V21.5"/><path d="M7.9 5.5H17a1.8 1.8 0 0 1 1.8 1.8v.3A1.8 1.8 0 0 1 17 9.4H7.9"/></svg>',a:['#4E86FF','#2E54D4']},
-    {k:'Hair & Shampoo',c:'Wash & condition',ic:SVG+'<path d="M12 3.2s5 5.6 5 9.9a5 5 0 0 1-10 0c0-4.3 5-9.9 5-9.9z"/><path d="M10 13.5a2 2 0 0 0 2 2"/></svg>',a:['#FFC02E','#E89410']},
-    {k:'Tonics & Sprays',c:'Finish & hold',ic:SVG+'<path d="M10 8h4v11a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/><path d="M10 8V4.5h3.5"/><path d="M16.5 5h.01M18.5 4h.01M17.4 7.3h.01M19 6.4h.01"/></svg>',a:['#B15CFF','#7A2FD6']},
-    {k:'Combs & Tools',c:'The daily kit',ic:SVG+'<path d="M4 8.5h16v2.5H4z"/><path d="M6.5 11v5M9.5 11v5M12 11v5M14.5 11v5M17.5 11v5"/></svg>',a:['#FF4FA3','#D61F6E']}
+    {k:'Aftershave Colognes',cat:'Aftershaves',c:'400ml · 24 scents',ic:SVG+'<path d="M10 2.5h4v3h-4z"/><path d="M8.5 8A2.5 2.5 0 0 1 11 5.5h2A2.5 2.5 0 0 1 15.5 8v11.5A1.5 1.5 0 0 1 14 21h-4a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M8.5 12h7"/></svg>',a:['#18C3E6','#0E86B0']},
+    {k:'Hair Wax & Pomade',cat:'Hair Waxes',c:'Matte · strong hold',ic:SVG+'<path d="M4.5 9h15"/><path d="M6 9c0-2 2.7-3.2 6-3.2S18 7 18 9"/><path d="M6 9v7.5A2.5 2.5 0 0 0 8.5 19h7a2.5 2.5 0 0 0 2.5-2.5V9"/></svg>',a:['#FF9A2E','#E8691A']},
+    {k:'Styling Powder',cat:'Powders',c:'Volume & texture',ic:SVG+'<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M18.5 14l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',a:['#22D39A','#11A06E']},
+    {k:'Beard Care',cat:'Beard Care',c:'Oils & balms',ic:SVG+'<path d="M5 5c0 8 2.6 13 7 13s7-5 7-13"/><path d="M8.5 7.5h7"/><path d="M10 4.5c1 .9 3 .9 4 0"/></svg>',a:['#FF5A4D','#D62828']},
+    {k:'Shaving',cat:'Shaving Gels',c:'Gels & razors',ic:SVG+'<rect x="4.5" y="2.5" width="3.4" height="9" rx="1"/><path d="M6.2 11.5V21.5"/><path d="M7.9 5.5H17a1.8 1.8 0 0 1 1.8 1.8v.3A1.8 1.8 0 0 1 17 9.4H7.9"/></svg>',a:['#4E86FF','#2E54D4']},
+    {k:'Hair & Shampoo',cat:'Shampoos',c:'Wash & condition',ic:SVG+'<path d="M12 3.2s5 5.6 5 9.9a5 5 0 0 1-10 0c0-4.3 5-9.9 5-9.9z"/><path d="M10 13.5a2 2 0 0 0 2 2"/></svg>',a:['#FFC02E','#E89410']},
+    {k:'Tonics & Sprays',cat:'Hair Sprays',c:'Finish & hold',ic:SVG+'<path d="M10 8h4v11a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/><path d="M10 8V4.5h3.5"/><path d="M16.5 5h.01M18.5 4h.01M17.4 7.3h.01M19 6.4h.01"/></svg>',a:['#B15CFF','#7A2FD6']},
+    {k:'Combs & Tools',cat:'Comb & Brushes',c:'The daily kit',ic:SVG+'<path d="M4 8.5h16v2.5H4z"/><path d="M6.5 11v5M9.5 11v5M12 11v5M14.5 11v5M17.5 11v5"/></svg>',a:['#FF4FA3','#D61F6E']}
   ];
   (function(){
     var el=$('#cats'); if(!el) return;
-    el.innerHTML=CATS.map(function(c){
-      return '<a class="cat" href="store.html" style="--cc1:'+c.a[0]+';--cc2:'+c.a[1]+'"><span class="go">→</span>'
+    el.innerHTML=CATS.map(function(c,i){
+      return '<a class="cat" href="store.html?cat='+encodeURIComponent(c.cat)+'" style="--gd:'+(i*0.35)+'s"><span class="go">→</span>'
         +'<span class="ic">'+c.ic+'</span><span class="k">'+c.k+'</span><span class="c">'+c.c+'</span></a>';
     }).join('');
   })();
