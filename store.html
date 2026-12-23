@@ -1369,6 +1369,8 @@ function summaryHtml(sub, disc, ship, total, label){
 }
 // Sunucu quote etiketini kullanıcı-dostu metne çevir (FIRST10 / MULTIBUYxx / kupon kodu)
 function promoLabel(d){
+  var mm = d.discount_label && /MULTIBUY(\d+)\+FIRST(\d+)/i.exec(d.discount_label);
+  if (mm) return 'Multi-buy −'+mm[1]+'% + first order −'+mm[2]+'%';
   if (d.is_first_order && (!d.discount_label || /FIRST/i.test(d.discount_label))) return 'First order −'+d.auto_percent+'%';
   if (d.discount_label && /MULTIBUY/i.test(d.discount_label)) return 'Multi-buy −'+d.auto_percent+'%';
   return d.discount_label || '';
