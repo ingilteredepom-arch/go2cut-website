@@ -1083,7 +1083,7 @@ var _catUrlApplied = false;
 function applyCatFromUrl(){
   if (_catUrlApplied) return;
   var m = /[?&]cat=([^&]+)/.exec(location.search);
-  if (!m) return;
+  if (!m) { applyQueryFromUrl(); return; }
   var want = '';
   try { want = decodeURIComponent(m[1].replace(/\+/g,' ')).trim().toLowerCase(); } catch(e){ return; }
   if (!want) return;
@@ -1091,6 +1091,17 @@ function applyCatFromUrl(){
   if (!match) return;
   _catUrlApplied = true;
   goToCategory(match);
+}
+// index.html "Find your hold" → store.html?q=<ürün adı> ile gelince aramayı doldur
+function applyQueryFromUrl(){
+  var m = /[?&]q=([^&]+)/.exec(location.search);
+  if (!m) return;
+  var q = '';
+  try { q = decodeURIComponent(m[1].replace(/\+/g,' ')).trim(); } catch(e){ return; }
+  var el = document.getElementById('search');
+  if (!q || !el) return;
+  el.value = q;
+  el.dispatchEvent(new Event('input'));
 }
 function priceTagHtml(p){
   return (p.deal_price != null)

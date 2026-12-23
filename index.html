@@ -301,6 +301,64 @@ html.js .rev.in{opacity:1;transform:none}
   #aura,.marq .t,.show .ped,.grad-ink,.why,.show .scroll-cue i{animation:none !important}
   html.js .rev{opacity:1;transform:none;transition:none}
 }
+
+/* ===== hold & finish scale (scroll) ===== */
+#hold{position:relative}
+.hs-track{position:relative}
+html.js .hs-track{height:calc(var(--n,12) * 34svh + 100svh)}
+.hs-stage{min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr auto;align-items:center;column-gap:clamp(18px,4vw,60px);
+  padding:96px clamp(16px,5vw,70px) 22px;position:relative;overflow:hidden;isolation:isolate}
+html.js .hs-stage{position:sticky;top:0;height:100svh}
+.hs-stage::before{content:"";position:absolute;inset:0;z-index:-1;transition:background .6s;
+  background:radial-gradient(55% 60% at 28% 55%,color-mix(in srgb,var(--acc,#c2913a) 30%,transparent),transparent 70%),linear-gradient(160deg,#f6efe4,#eee1cc)}
+.hs-top{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.hs-top h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.hs-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.hs-tab{border:1.5px solid rgba(60,40,20,.18);background:rgba(255,255,255,.7);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.hs-tab:hover{border-color:var(--gold)}
+.hs-tab[aria-selected="true"]{background:#1a1713;color:#fff;border-color:#1a1713}
+.hs-pic{position:relative;height:min(56svh,500px);display:grid;place-items:center}
+.hs-pic img{position:absolute;max-height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transform:translateX(60px) scale(.96);
+  transition:opacity .45s cubic-bezier(.3,.6,.3,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.hs-pic img.on{opacity:1;transform:none}
+.hs-pic img.off{opacity:0;transform:translateX(-70px) scale(.96)}
+.hs-kick{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:var(--gold2)}
+.hs-code{font-family:var(--disp);font-weight:700;font-size:clamp(3.2rem,7.5vw,6.2rem);line-height:.95;padding-bottom:.04em;
+  background:linear-gradient(100deg,#6a460c,#b98a30 40%,#e2bf6a 55%,#8a5f16);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hs-nm{font-size:clamp(1.3rem,2.4vw,1.8rem);margin-top:.1em}
+.hs-note{color:var(--ink2);margin:.3em 0 1em}
+.hs-g{margin:14px 0}
+.hs-g label{display:flex;justify-content:space-between;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--ink2)}
+.hs-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.hs-bars i{height:12px;border-radius:6px;background:rgba(60,40,20,.12);transition:background .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.hs-bars i.f{background:#1a1713;transform:scaleY(1.15)}
+.hs-scale{position:relative;height:12px;border-radius:6px;margin-top:8px;background:linear-gradient(90deg,#8d7d6b,#e9dcc6 45%,#fff6d9 70%,#f1c04f)}
+.hs-needle{position:absolute;top:-7px;width:4px;height:26px;border-radius:2px;background:#1a1713;left:0;transition:left .55s cubic-bezier(.2,.7,.2,1),opacity .3s;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.hs-ends{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink2);margin-top:6px}
+.hs-row{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.hs-row .pr{font-family:var(--disp);font-weight:700;font-size:1.6rem}
+.hs-row a{background:#1a1713;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.9rem}
+.hs-rail{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.hs-rail button{flex:1;min-width:34px;border:0;text-align:center;font-size:.68rem;font-weight:800;padding:6px 0;border-radius:6px;background:rgba(60,40,20,.07);color:var(--ink);opacity:.6;transition:all .3s}
+.hs-rail button.on{background:#1a1713;color:#fff;opacity:1}
+.hs-finder{padding:60px 0 20px}
+.hs-ctl{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}
+.hs-ctl label{font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.hs-ctl input{width:100%;accent-color:#1a1713;margin-top:10px}
+.hs-ctl output{font-family:var(--disp);font-size:1.3rem;display:block}
+.hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.hs-card{background:#fff;border-radius:20px;padding:12px 12px 16px;text-align:center;box-shadow:0 8px 24px rgba(40,25,10,.07);position:relative;display:block}
+.hs-card img{height:130px;width:100%;object-fit:contain;mix-blend-mode:multiply}
+.hs-card b{display:block;font-family:var(--disp);font-size:1.05rem}
+.hs-card small{display:block;color:var(--ink2)}
+.hs-card .pr{font-weight:800}
+.hs-card .m{position:absolute;top:10px;left:10px;font-size:.66rem;font-weight:800;background:#1a1713;color:#fff;border-radius:999px;padding:3px 8px}
+@media (max-width:820px){
+  html.js .hs-track{height:auto}html.js .hs-stage{position:relative;height:auto}
+  .hs-stage{grid-template-columns:1fr;padding-top:92px}.hs-pic{height:40svh}
+  .hs-ctl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hs-pic img,.hs-needle,.hs-bars i{transition:none}}
 </style>
 </head>
 <body>
@@ -385,6 +443,38 @@ html.js .rev.in{opacity:1;transform:none}
       <span class="promo-first">First order <span class="promo-chip promo-chip-first">−10%</span></span>
     </div>
   </div>
+
+
+  <!-- hold & finish scale -->
+  <section id="hold" aria-labelledby="holdT">
+    <div class="hs-track" id="hs-track">
+      <div class="hs-stage" id="hs-stage">
+        <div class="hs-top">
+          <div><p class="hs-kick">Which wax is yours? · scroll to move up the scale</p><h2 id="holdT">Hold &amp; finish scale</h2></div>
+          <div class="hs-tabs" id="hs-tabs" role="tablist" aria-label="Product series"></div>
+        </div>
+        <div class="hs-pic" id="hs-pic"></div>
+        <div class="hs-info" aria-live="polite">
+          <div class="hs-code" id="hs-code">—</div>
+          <h3 class="hs-nm" id="hs-nm">Loading the range…</h3>
+          <p class="hs-note" id="hs-note"></p>
+          <div class="hs-g"><label><span>Hold</span><span id="hs-hv"></span></label><div class="hs-bars" id="hs-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="hs-g"><label><span>Finish</span><span id="hs-sv"></span></label><div class="hs-scale"><span class="hs-needle" id="hs-needle"></span></div><div class="hs-ends"><span>Matte</span><span>Natural</span><span>High shine</span></div></div>
+          <div class="hs-row"><span class="pr" id="hs-pr"></span><a id="hs-go" href="store.html">Shop this →</a></div>
+        </div>
+        <div class="hs-rail" id="hs-rail"></div>
+      </div>
+    </div>
+    <div class="hs-finder wrap" aria-labelledby="hsfT">
+      <p class="eyebrow">Quick finder</p>
+      <h2 id="hsfT" style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Set your hold and finish.</h2>
+      <div class="hs-ctl">
+        <div><label for="hs-h">Hold</label><output id="hs-ho">Strong</output><input id="hs-h" type="range" min="1" max="5" step="1" value="4"></div>
+        <div><label for="hs-s">Finish</label><output id="hs-so">Matte</output><input id="hs-s" type="range" min="1" max="5" step="1" value="1"></div>
+      </div>
+      <div class="hs-grid" id="hs-fg" aria-live="polite"></div>
+    </div>
+  </section>
 
   <!-- categories -->
   <section class="band wrap" id="categories">
@@ -587,7 +677,7 @@ html.js .rev.in{opacity:1;transform:none}
       $('#s-brand').textContent=p.brand||'NISHMAN';
       $('#s-cat').textContent=p.cat+(p.size?' · '+p.size:'');
       setName($('#s-name'),p.name); $('#s-note').textContent=p.note;
-      $('#s-price').textContent=p.price; $('#s-unit').textContent=p.size?'/ '+p.size:''; $('#s-add').href='store.html';
+      $('#s-price').textContent=p.price; $('#s-unit').textContent=p.size?'/ '+p.size:''; var sc=({'Aftershave Cologne':'Aftershaves','Hair Wax':'Hair Waxes','Styling Powder':'Powders','Hair Spray':'Hair Sprays','Cream Cologne':'Cream Colognes','Beard Care':'Beard Care','Shampoo':'Shampoos'})[p.cat]||p.cat; $('#s-add').href='store.html?cat='+encodeURIComponent(sc); $('#s-add').textContent='Shop '+sc.toLowerCase()+' →';
       img.src=p.img; img.alt=p.name+' — '+p.cat;
     }
     if(first) setC();
@@ -682,13 +772,86 @@ html.js .rev.in{opacity:1;transform:none}
     $('#r-prev').onclick=function(){rail.scrollBy({left:-step(),behavior:'smooth'});};
   }
 
+
+  /* ---------- hold & finish scale (live API) ---------- */
+  (function(){
+    // [series, code, name, hold 1-5 | null, finish 1 matte·3 natural·4 shine·5 high | null] — from product titles
+    var H={
+      138:['0','01','Gum Gum',4,3],135:['0','02','Sport',4,3],139:['0','03','Flaming',4,3],140:['0','04','Rugby',4,3],141:['0','05','Keratin',4,3],
+      142:['0','06','Mystic Gummy',4,3],143:['0','07','Gold One',4,3],34:['0','08','Matte',4,1],392:['0','09','Cola',4,3],176:['0','10','Black Edition',5,5],224:['0','Milky','Milky Aqua Wax',4,null],
+      20:['B','B1','Gumgum',5,3],21:['B','B2','Sport',5,3],22:['B','B3','Flaming',5,3],130:['B','B4','Fresh Look',5,3],23:['B','B6','Mystic Gummy',5,3],24:['B','B7','Gold One',5,3],25:['B','B9','Cola',5,3],
+      186:['M','M1','Matte Paste Argan',4,1],126:['M','M2','Matte Clay Keratin',4,1],29:['M','M3','Texturising Mess Up',null,1],31:['M','M4','Super High Hold',5,1],32:['M','M5','Fibre Paste',4,1],
+      35:['M','M6','Pliable Matte Inca Inchi',2,1],108:['M','M7','Defining Paste',3,1],109:['M','M8','Forming Cream',3,3],110:['M','M9','Fibre Matte',4,1],131:['M','M10','Matte Clay',5,1],382:['M','M11','Clay Matte',null,1],393:['M','M12','Sea Salt Fibre',4,1],
+      144:['S','S1','Black Widow',4,null],145:['S','S2','Tarantula',4,null],16:['S','S3','Blue Web',4,null],75:['S','S4','Argan',4,null],76:['S','S5','Keratin White',4,null],77:['S','S6','Keratin Red',4,null],
+      398:['P','No.5','Natural Look Cream',1,3],8:['P','N6','White Styling Cream',2,3],33:['P','F1','Fibre Cream Pomade',2,3],183:['P','SS','Sea Salt Foam Wax',2,1],106:['P','W10','Amber Pomade',3,4],107:['P','W11','Sun Sense Pomade',3,5],
+      150:['P','A1','Molding Paste',null,1],160:['P','A2','Molding Paste',null,1],172:['P','F2','Fibre Paste Pomade',4,1],128:['P','U1','Matte Paste Argan',4,1],112:['P','00','Foam Wax',4,4],394:['P','JB','Jellyboom Gel Pomade',5,5],
+      129:['D','P0','Light Control',1,1],236:['D','P1','Light Control',1,1],178:['D','Milky','Milky Powder',1,1],379:['D','X1','Light Control',1,1],
+      165:['D','P1','Gumgum',null,1],166:['D','P1','Sport',null,1],167:['D','P1','Flaming',null,1],168:['D','P1','Fresh Look',null,1],182:['D','X5','Sea Salt',null,1],
+      399:['D','CP1','White Coverage',null,1],229:['D','TX','Texture Powder Spray',null,1],98:['D','P5','Ultra Hold',5,1]
+    };
+    var SER=[['0','0 Series'],['B','B Series'],['M','M Series'],['S','S Series'],['P','Pastes & Creams'],['D','Powders']];
+    var HN={1:'Light',2:'Flexible',3:'Medium',4:'Strong',5:'Ultra strong'},SN={1:'Matte',2:'Low shine',3:'Natural',4:'Medium shine',5:'High shine'};
+    var track=$('#hs-track'),stage=$('#hs-stage'),pic=$('#hs-pic'),rail=$('#hs-rail'),tabs=$('#hs-tabs'); if(!track)return;
+    var ALL=[],W=[],imgs=[],cur=-1,ser='0';
+    var mq=matchMedia('(max-width:820px)');
+    function show(k){
+      if(k===cur||!W[k])return; var w=W[k];
+      imgs.forEach(function(im,j){im.className=j===k?'on':(j<k?'off':'');});
+      if(rail.children[cur])rail.children[cur].classList.remove('on'); rail.children[k].classList.add('on');
+      $('#hs-code').textContent=w.code; $('#hs-nm').textContent='Nishman '+w.name;
+      $('#hs-note').textContent=(w.hold?HN[w.hold]+' hold':'Texture & volume')+(w.fin?' · '+SN[w.fin].toLowerCase():'');
+      $('#hs-pr').textContent=fmt(w.price); $('#hs-go').href='store.html?q='+encodeURIComponent(w.full);
+      $('#hs-hv').textContent=w.hold?HN[w.hold]+' · '+w.hold+' / 5':'Not stated';
+      [].forEach.call($('#hs-bars').children,function(b,j){b.className=(w.hold&&j<w.hold)?'f':'';});
+      $('#hs-sv').textContent=w.fin?SN[w.fin]:'Not stated';
+      var nd=$('#hs-needle'); nd.style.opacity=w.fin?1:0; if(w.fin)nd.style.left='calc('+((w.fin-1)/4*100)+'% - 2px)';
+      stage.style.setProperty('--acc',(w.fin||1)>=4?'#f1c04f':(w.fin||1)>=3?'#d9b98a':'#8d7d6b');
+      cur=k;
+    }
+    function build(){
+      W=ALL.filter(function(w){return w.s===ser;}).sort(function(a,b){return (a.hold||3)-(b.hold||3)||(a.fin||1)-(b.fin||1);});
+      [].forEach.call(tabs.children,function(t){t.setAttribute('aria-selected',t.dataset.s===ser?'true':'false');});
+      track.style.setProperty('--n',W.length); pic.innerHTML=''; rail.innerHTML=''; cur=-1;
+      imgs=W.map(function(w,j){var i=new Image();i.src=w.img;i.alt='Nishman '+w.code+' '+w.name;pic.appendChild(i);
+        var b=document.createElement('button');b.type='button';b.textContent=w.code;b.setAttribute('aria-label',w.code+' '+w.name);
+        b.addEventListener('click',function(){ if(mq.matches)show(j); else{ var top=track.getBoundingClientRect().top+scrollY; scrollTo({top:top+(j+.5)/W.length*(track.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'});} });
+        rail.appendChild(b);return i;});
+      show(0); upd(); find();
+    }
+    var tick=false;
+    function upd(){ tick=false; if(mq.matches||!W.length)return;
+      var r=track.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(track.offsetHeight-innerHeight)));
+      show(Math.min(W.length-1,Math.floor(p*W.length))); }
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+    addEventListener('resize',upd);
+    tabs.addEventListener('click',function(e){var t=e.target.closest('.hs-tab');if(!t||t.dataset.s===ser)return;ser=t.dataset.s;
+      var top=track.getBoundingClientRect().top+scrollY; if(!mq.matches&&scrollY>top)scrollTo({top:top});
+      build();});
+    // quick finder (all series)
+    var h=$('#hs-h'),sv=$('#hs-s'),fg=$('#hs-fg');
+    function find(){ if(!fg||!ALL.length)return; var hv=+h.value,s2=+sv.value; $('#hs-ho').textContent=HN[hv]; $('#hs-so').textContent=SN[s2];
+      var list=ALL.map(function(w){return {w:w,d:Math.abs((w.hold||3)-hv)*1.2+Math.abs((w.fin||1)-s2)+(w.hold?0:.5)};}).sort(function(a,b){return a.d-b.d;}).slice(0,6);
+      fg.innerHTML=list.map(function(o,k){var w=o.w;return '<a class="hs-card" href="store.html?q='+encodeURIComponent(w.full)+'">'+(k===0?'<span class="m">Best match</span>':'')+'<img alt="" loading="lazy" src="'+w.img+'"><b>'+w.code+' '+w.name+'</b><small>'+(w.hold?HN[w.hold]+' hold':'Texture')+(w.fin?' · '+SN[w.fin].toLowerCase():'')+'</small><span class="pr">'+fmt(w.price)+'</span></a>';}).join(''); }
+    if(h){h.addEventListener('input',find);sv.addEventListener('input',find);}
+    window.g2cHold=function(rows){
+      rows.forEach(function(p){var m=H[p.id];if(!m)return;var eff=(p.deal_price!=null?p.deal_price:p.price);
+        if(!p.image_url||!(eff>0)||(p.stock!=null&&p.stock<=0))return;
+        ALL.push({id:p.id,s:m[0],code:m[1],name:m[2],hold:m[3],fin:m[4],price:eff,img:p.image_url,full:p.name||''});});
+      var have=SER.filter(function(x){return ALL.some(function(i){return i.s===x[0];});});
+      tabs.innerHTML=have.map(function(x){return '<button type="button" class="hs-tab" role="tab" data-s="'+x[0]+'">'+x[1]+'</button>';}).join('');
+      if(have.length&&!have.some(function(x){return x[0]===ser;}))ser=have[0][0];
+      if(!ALL.length){$('#hs-nm').textContent='Range coming soon';return;}
+      build();
+    };
+  })();
+
   /* ---------- fetch products once, feed showcase + rail ---------- */
   initShow();
   fetch(API+'/products?per_page=300',{headers:{Accept:'application/json'}})
     .then(function(r){return r.json();})
     .then(function(d){ var rows=(d&&d.data)||[]; var byid={}; rows.forEach(function(p){byid[String(p.id)]=p;});
       FEATURED.forEach(function(f){ var p=byid[f.id]; if(p){ var eff=(p.deal_price!=null?p.deal_price:p.price); if(eff>0)f.price=fmt(eff); var m=(p.name||'').match(/(\d+)\s?ml/i); if(m)f.size=m[1]+'ml'; } });
-      applyShow(i,true); fillRail(rows); })
+      applyShow(i,true); fillRail(rows); if(window.g2cHold)window.g2cHold(rows); })
     .catch(function(){ var rail=$('#rail'); if(rail)rail.innerHTML='<div style="padding:30px;color:var(--ink2)"><a href="store.html" style="color:var(--gold2)">Visit the shop →</a></div>'; });
 
   /* ---------- page ambient aura ---------- */
