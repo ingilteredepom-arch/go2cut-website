@@ -1284,6 +1284,7 @@ function saveCart(){ localStorage.setItem('g2c_store_cart', JSON.stringify(state
 function addToCart(id){
   var p = state.products.filter(function(x){ return String(x.id)===String(id); })[0];
   if (!p || p.price_locked) return;
+  if (p.retail_only && state.user && state.user.role==='barber'){ alert('Gift sets are available to retail customers only.'); return; }
   var unit = (p.deal_price!=null?p.deal_price:p.price);
   if (!state.cart[id]) state.cart[id] = { id:id, name:p.name, price:unit, image:p.image_url, qty:0 };
   state.cart[id].price = unit; // güncel role-fiyatı
@@ -1387,6 +1388,7 @@ function renderSummary(){
   var items = Object.values(state.cart).map(function(c){ return { product_id:c.id, quantity:c.qty }; });
   if (!items.length) return;
   api('/app-payments/quote', { method:'POST', body:{ items:items, coupon_code: state.coupon?state.coupon.code:null } }).then(function(res){
+    if (res.data && res.data.code==='RETAIL_ONLY'){ var em=$('#co-msg'); if(em){ em.className='msg err'; em.textContent=res.data.error; } $('#co-pay').disabled=true; return; }
     if (!res.ok || !res.data) return;  // quote erişilemezse client tahmini kalır; tahsilat yine /intent'te doğru hesaplanır
     var d = res.data;
     $('#co-summary').innerHTML = summaryHtml(Number(d.subtotal), Number(d.discount), Number(d.delivery_cost), Number(d.total), promoLabel(d));
